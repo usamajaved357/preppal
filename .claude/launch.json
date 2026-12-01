@@ -4,19 +4,35 @@
     {
       "name": "api",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@preppal/api", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "@preppal/api",
+        "dev"
+      ],
       "port": 8787
     },
     {
       "name": "web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@preppal/web", "dev"],
-      "port": 5173
+      "runtimeArgs": [
+        "--filter",
+        "@preppal/web",
+        "exec",
+        "vite",
+        "--port",
+        "5175",
+        "--strictPort"
+      ],
+      "port": 5175
     },
     {
       "name": "admin",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@preppal/admin", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "@preppal/admin",
+        "dev"
+      ],
       "port": 5174
     }
   ]

@@ -199,4 +199,21 @@ export const IconSun = icon(
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
   </>,
 );
+/** Bar chart (Reports). */
+export const IconChart = icon(
+  <>
+    <path d="M4 20h16" />
+    <rect x="5.5" y="11" width="3" height="6" rx="1" />
+    <rect x="10.5" y="6" width="3" height="11" rx="1" />
+    <rect x="15.5" y="9" width="3" height="8" rx="1" />
+  </>,
+);
+/** Shop front with an awning (Storefront page). */
+export const IconStore = icon(
+  <>
+    <path d="M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9" />
+    <path d="M3 6.5 5 4h14l2 2.5v1.2a2.6 2.6 0 0 1-4.5 1.8 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 7.7Z" />
+    <path d="M10 20v-5h4v5" />
+  </>,
+);
 export const IconChevronDown = icon(<path d="M6 9l6 6 6-6" />);

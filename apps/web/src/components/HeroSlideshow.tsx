@@ -1,18 +1,35 @@
+import type { HeroFocus, PublicHeroSlide } from '@preppal/shared';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { HERO_SLIDES } from '../lib/site';
 import { IconChevronDown } from './icons';
 
 const INTERVAL = 3500; // ms each photo stays up
 const FADE = 800; // ms crossfade
 const MOTIONS = ['kb-in', 'kb-left', 'kb-out', 'kb-right'] as const;
+const FOCUS: Record<HeroFocus, string> = {
+  center: 'object-center',
+  top: 'object-top',
+  bottom: 'object-bottom',
+  left: 'object-left',
+  right: 'object-right',
+};
+const FRAME =
+  'relative h-[380px] w-full overflow-hidden bg-forest-deep md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[54%]';
 
 /**
  * Hero photo slideshow: crossfade + a different camera move per photo, story-style progress bars,
  * prev/next, swipe on touch. Pauses on hover and while the tab is hidden. Only the previous, current
  * and next photos are mounted so phones don't download all of them up front.
+ * Slides come from Admin → Storefront; `undefined` means still loading (keeps the frame so nothing jumps).
  */
-export function HeroSlideshow() {
-  const n = HERO_SLIDES.length;
+export function HeroSlideshow({ slides }: { slides: PublicHeroSlide[] | undefined }) {
+  if (!slides) return <div className={FRAME} />;
+  if (slides.length === 0) return null;
+  // Re-mount when the admin changes the set, so the index never points past the end.
+  return <Slideshow key={slides.map((s) => s.id).join()} slides={slides} />;
+}
+
+function Slideshow({ slides }: { slides: PublicHeroSlide[] }) {
+  const n = slides.length;
   const [idx, setIdx] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [cycle, setCycle] = useState(0); // bumps on every change so animations restart
@@ -21,7 +38,7 @@ export function HeroSlideshow() {
 
   const go = (to: number) => {
     const next = (to + n) % n;
-    if (next === idx) return;
+    if (next === idx || n < 2) return;
     setPrev(idx);
     setIdx(next);
     setCycle((c) => c + 1);
@@ -30,7 +47,7 @@ export function HeroSlideshow() {
   // Auto-advance. Re-armed on every change, so manual navigation restarts the timer and the progress bar together.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `go` reads idx; cycle is the restart signal.
   useEffect(() => {
-    if (paused) return;
+    if (paused || n < 2) return;
     const t = setTimeout(() => go(idx + 1), INTERVAL);
     return () => clearTimeout(t);
   }, [idx, cycle, paused]);
@@ -42,14 +59,14 @@ export function HeroSlideshow() {
   }, []);
 
   const mounted = new Set([idx, (idx + 1) % n, ...(prev === null ? [] : [prev])]);
-  const current = HERO_SLIDES[idx];
+  const current = slides[idx];
   if (!current) return null;
 
   return (
     <section
       aria-label="Featured dishes"
       aria-roledescription="carousel"
-      className="relative h-[380px] w-full overflow-hidden bg-forest-deep md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[54%]"
+      className={FRAME}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -63,10 +80,10 @@ export function HeroSlideshow() {
         go(end < start ? idx + 1 : idx - 1);
       }}
     >
-      {HERO_SLIDES.map((s, i) =>
+      {slides.map((s, i) =>
         mounted.has(i) ? (
           <div
-            key={s.src}
+            key={s.id}
             aria-hidden={i !== idx}
             className="absolute inset-0 overflow-hidden transition-opacity ease-out"
             style={{ opacity: i === idx ? 1 : 0, transitionDuration: `${FADE}ms`, zIndex: i === idx ? 2 : 1 }}
@@ -78,7 +95,7 @@ export function HeroSlideshow() {
               sizes="(min-width: 768px) 54vw, 100vw"
               alt={s.alt}
               fetchPriority={i === 0 ? 'high' : 'auto'}
-              className={`h-full w-full object-cover ${i === idx ? MOTIONS[i % MOTIONS.length] : ''}`}
+              className={`h-full w-full object-cover ${FOCUS[s.focus]} ${i === idx ? MOTIONS[i % MOTIONS.length] : ''}`}
               style={{ '--kb': `${INTERVAL + FADE + 600}ms` } as CSSProperties}
             />
           </div>
@@ -90,13 +107,15 @@ export function HeroSlideshow() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
 
       {/* Progress bars + counter */}
-      <div className="absolute inset-x-4 top-4 z-[4] flex items-center gap-3 md:top-6 md:right-7 md:left-[14%]">
+      <div
+        className={`absolute inset-x-4 top-4 z-[4] items-center gap-3 md:top-6 md:right-7 md:left-[14%] ${n > 1 ? 'flex' : 'hidden'}`}
+      >
         <div className="flex flex-1 gap-1.5">
-          {HERO_SLIDES.map((s, i) => (
+          {slides.map((s, i) => (
             <button
-              key={s.src}
+              key={s.id}
               type="button"
-              aria-label={`Show photo ${i + 1}: ${s.caption}`}
+              aria-label={`Show photo ${i + 1}${s.caption ? `: ${s.caption}` : ''}`}
               aria-current={i === idx}
               onClick={() => go(i)}
               className="group h-4 flex-1 py-1.5"
@@ -127,14 +146,16 @@ export function HeroSlideshow() {
       {/* Caption + arrows */}
       <div className="absolute inset-x-4 bottom-5 z-[4] flex items-end justify-between gap-3 md:right-7 md:bottom-8 md:left-[14%]">
         <div key={`c-${cycle}`} className="caption-in max-w-[80%]">
-          <span className="mb-2 inline-block rounded-full bg-sage px-2.5 py-1 text-[11px] font-bold tracking-[1.2px] text-forest-deep uppercase">
-            {current.tag}
-          </span>
+          {current.tag && (
+            <span className="mb-2 inline-block rounded-full bg-sage px-2.5 py-1 text-[11px] font-bold tracking-[1.2px] text-forest-deep uppercase">
+              {current.tag}
+            </span>
+          )}
           <p className="font-display text-[22px] leading-tight font-semibold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.45)] md:text-[28px]">
             {current.caption}
           </p>
         </div>
-        <div className="hidden shrink-0 gap-2 md:flex">
+        <div className={`hidden shrink-0 gap-2 ${n > 1 ? 'md:flex' : ''}`}>
           <button
             type="button"
             aria-label="Previous photo"

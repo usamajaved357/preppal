@@ -9,6 +9,7 @@ import { requireAdmin } from './middleware/admin-auth';
 import { adminCatalogRoutes } from './routes/admin/catalog';
 import { adminInventoryRoutes } from './routes/admin/inventory';
 import { adminOrderRoutes } from './routes/admin/orders';
+import { adminReportRoutes } from './routes/admin/reports';
 import { adminSetupRoutes } from './routes/admin/setup';
 import { catalogRoutes } from './routes/public/catalog';
 import { imageRoutes } from './routes/public/images';
@@ -19,6 +20,7 @@ const admin = new Hono<AppEnv>()
   .route('/', adminCatalogRoutes)
   .route('/', adminInventoryRoutes)
   .route('/', adminOrderRoutes)
+  .route('/', adminReportRoutes)
   .route('/', adminSetupRoutes);
 
 export const app = new Hono<AppEnv>()

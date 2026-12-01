@@ -7,7 +7,7 @@ Validation errors → `400 validation_error` with Zod issues in `details`.
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/health` | `{ ok, env }` |
-| GET | `/settings` | `PublicSettingsDto`: cutoffHour, deliveryByLabel, minOrderPkr, whatsappNumber, instagramHandle, deliveryDates[], msUntilCutoff, announcement, ordersPaused, pauseMessage, cityNames[] |
+| GET | `/settings` | `PublicSettingsDto`: cutoffHour, deliveryByLabel, minOrderPkr, whatsappNumber, instagramHandle, deliveryDates[], msUntilCutoff, announcement, ordersPaused, pauseMessage, cityNames[], hero `{ kicker, title, text, slides[] }` (active slides only, with ready URLs) |
 | GET | `/cities` | active cities |
 | GET | `/cities/:slug/areas` | `{ city, areas[] }` active areas with fees |
 | GET | `/categories` | active categories (`imageUrl` resolved) |
@@ -32,7 +32,8 @@ Validation errors → `400 validation_error` with Zod issues in `details`.
 | GET | `/prep-list?date=` | totals per product/size for active orders |
 | GET/POST/PUT/DELETE | `/cities` (owner writes; GET adds `areaCount`), `/areas` (GET adds `orderCount`), `/riders` (GET adds `orderCount`) | Deletes return 409 `city_in_use` / `area_in_use` / `rider_in_use` when referenced — see ADR-013 |
 | GET/POST/PUT/DELETE | `/admins` | owner. Can't delete yourself (`cannot_remove_self`) or the last owner (`last_owner`) |
-| GET/PUT | `/settings` (incl. `announcement`, `ordersPaused`, `pauseMessage`) | PUT owner |
-| POST | `/uploads` (multipart `file`, ≤3 MB image) | → `{ key, url }` |
+| GET/PUT | `/settings` (incl. `announcement`, `ordersPaused`, `pauseMessage`, `heroKicker`, `heroTitle`, `heroText`, `heroSlides[]`) | PUT owner |
+| POST | `/uploads` (multipart `file`, ≤3 MB image; optional `folder` = products · categories · hero) | → `{ key, url }` |
+| GET | `/reports/sales?from=YYYY-MM-DD&to=YYYY-MM-DD` (by delivery date, ≤366 days) | → `SalesReportDto`: totals + previous period, daily, top products, areas, rider cash, statuses |
 
 Role `rider` exists in the schema; a rider-facing view is ROADMAP P5. `requireAdmin()` currently allows owner + staff.

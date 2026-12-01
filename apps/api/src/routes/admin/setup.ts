@@ -27,6 +27,9 @@ const ownerOnly = (role: string) => {
   if (role !== 'owner') throw new HttpError(403, 'forbidden', 'Only the owner can do this');
 };
 
+/** R2 key prefixes an upload may use (form field `folder`). */
+const UPLOAD_FOLDERS = ['products', 'categories', 'hero'] as const;
+
 /** Cities, delivery areas, riders, admin users, settings, image uploads. */
 export const adminSetupRoutes = new Hono<AppEnv>()
   .get('/me', (c) => c.json(c.get('admin')))
@@ -169,7 +172,8 @@ export const adminSetupRoutes = new Hono<AppEnv>()
     if (!file.type.startsWith('image/')) throw new HttpError(400, 'bad_type', 'Images only');
     if (file.size > 3 * 1024 * 1024) throw new HttpError(400, 'too_large', 'Max 3 MB — resize before upload');
     const ext = file.type === 'image/webp' ? 'webp' : file.type === 'image/png' ? 'png' : 'jpg';
-    const key = `products/${crypto.randomUUID()}.${ext}`;
+    const folder = UPLOAD_FOLDERS.find((f) => f === form.get('folder')) ?? 'products';
+    const key = `${folder}/${crypto.randomUUID()}.${ext}`;
     await c.env.IMAGES.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
     await audit(c, 'image.upload', 'image', key);
     return c.json({ key, url: `/api/img/${key}` }, 201);

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PK_PHONE_REGEX, PRODUCT_BADGES, ROLES } from './constants';
+import { DEFAULT_HERO_SLIDES, DEFAULT_HERO_TEXT, HERO_FOCUS, MAX_HERO_SLIDES } from './hero';
 import { ORDER_STATUSES } from './order-status';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD');
@@ -110,6 +111,20 @@ export const orderStatusUpdateSchema = z.object({
   note: z.string().max(300).optional().default(''),
 });
 
+export const heroSlideSchema = z.object({
+  id: z.string().min(1).max(60),
+  image: z
+    .string()
+    .min(1)
+    .max(500)
+    .refine((v) => !v.startsWith('http') || v.startsWith('https://'), 'Use an https image URL'),
+  alt: z.string().trim().max(140).default(''),
+  tag: z.string().trim().max(30).default(''),
+  caption: z.string().trim().max(80).default(''),
+  focus: z.enum(HERO_FOCUS).default('center'),
+  isActive: z.boolean().default(true),
+});
+
 export const settingsSchema = z.object({
   cutoffHour: z.number().int().min(0).max(23),
   deliveryByLabel: z.string().min(1).max(20),
@@ -121,6 +136,13 @@ export const settingsSchema = z.object({
   announcement: z.string().trim().max(160).default(''),
   ordersPaused: z.boolean().default(false),
   pauseMessage: z.string().trim().max(200).default(''),
+  heroKicker: z.string().trim().max(40).default(DEFAULT_HERO_TEXT.heroKicker),
+  heroTitle: z.string().trim().min(1).max(60).default(DEFAULT_HERO_TEXT.heroTitle),
+  heroText: z.string().trim().max(220).default(DEFAULT_HERO_TEXT.heroText),
+  heroSlides: z
+    .array(heroSlideSchema)
+    .max(MAX_HERO_SLIDES)
+    .default(() => DEFAULT_HERO_SLIDES.map((s) => ({ ...s }))),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 

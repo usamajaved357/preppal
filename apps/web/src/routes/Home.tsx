@@ -1,3 +1,4 @@
+import { DEFAULT_HERO_TEXT } from '@preppal/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { CategoryShowcase } from '../components/CategoryShowcase';
@@ -17,6 +18,11 @@ export function HomePage() {
   const categories = useQuery(q.categories());
   const products = useQuery(q.products());
   const info = useStoreInfo();
+  const hero = settings.data?.hero ?? {
+    kicker: DEFAULT_HERO_TEXT.heroKicker,
+    title: DEFAULT_HERO_TEXT.heroTitle,
+    text: DEFAULT_HERO_TEXT.heroText,
+  };
   const [filter, setFilter] = useState<string>('all');
 
   const filters = useMemo(() => {
@@ -48,49 +54,51 @@ export function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-forest">
-        <HeroSlideshow />
+        <HeroSlideshow slides={settings.isError ? [] : settings.data && (settings.data.hero?.slides ?? [])} />
         <div className="relative mx-auto max-w-7xl px-6">
-          <div className="hero-stagger flex min-h-[540px] flex-col justify-center gap-5 py-12 text-white md:w-[46%] md:pr-8">
-            <span className="text-[13.5px] font-semibold tracking-[1.6px] text-sage uppercase">
-              Your meal, simplified
-            </span>
-            <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-1.2px] md:text-[66px]">
-              Stop chopping.
-              <br />
-              Start cooking.
-            </h1>
-            <p className="max-w-[470px] text-[18.5px] leading-relaxed text-[#D7E2D6]">
-              We handle all the prep — fresh ginger-garlic paste, peeled garlic, masala bases and marinated
-              meats, made the morning of delivery.
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-3">
-              <a
-                href="#menu"
-                className="group inline-flex h-[54px] items-center gap-2 rounded-full bg-cream-btn px-7 font-bold text-forest-deep shadow-[0_10px_30px_-10px_rgba(0,0,0,.4)] transition hover:-translate-y-0.5 hover:bg-white"
-              >
-                Shop tomorrow's menu
-                <span className="transition group-hover:translate-x-1">→</span>
-              </a>
-              <a
-                href={`https://wa.me/${info.whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-[54px] items-center rounded-full border-[1.5px] border-white/45 px-6 font-semibold transition hover:border-white hover:bg-white/10"
-              >
-                Order on WhatsApp
-              </a>
+          {/* Copy waits for settings so a custom headline never flashes the default one first. */}
+          {!settings.data && !settings.isError ? (
+            <div className="min-h-[540px]" />
+          ) : (
+            <div className="hero-stagger flex min-h-[540px] flex-col justify-center gap-5 py-12 text-white md:w-[46%] md:pr-8">
+              <span className="text-[13.5px] font-semibold tracking-[1.6px] text-sage uppercase">
+                {hero.kicker}
+              </span>
+              <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-1.2px] whitespace-pre-line md:text-[66px]">
+                {hero.title}
+              </h1>
+              {hero.text && (
+                <p className="max-w-[470px] text-[18.5px] leading-relaxed text-[#D7E2D6]">{hero.text}</p>
+              )}
+              <div className="mt-1.5 flex flex-wrap gap-3">
+                <a
+                  href="#menu"
+                  className="group inline-flex h-[54px] items-center gap-2 rounded-full bg-cream-btn px-7 font-bold text-forest-deep shadow-[0_10px_30px_-10px_rgba(0,0,0,.4)] transition hover:-translate-y-0.5 hover:bg-white"
+                >
+                  Shop tomorrow's menu
+                  <span className="transition group-hover:translate-x-1">→</span>
+                </a>
+                <a
+                  href={`https://wa.me/${info.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-[54px] items-center rounded-full border-[1.5px] border-white/45 px-6 font-semibold transition hover:border-white hover:bg-white/10"
+                >
+                  Order on WhatsApp
+                </a>
+              </div>
+              <div className="mt-2">
+                {settings.data &&
+                  (settings.data.ordersPaused ? (
+                    <div className="max-w-[470px] rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-[15px] backdrop-blur">
+                      <strong className="text-sage">Ordering is paused.</strong> {settings.data.pauseMessage}
+                    </div>
+                  ) : (
+                    <CutoffCountdown msUntilCutoff={settings.data.msUntilCutoff} />
+                  ))}
+              </div>
             </div>
-            <div className="mt-2">
-              {settings.data &&
-                (settings.data.ordersPaused ? (
-                  <div className="max-w-[470px] rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-[15px] backdrop-blur">
-                    <strong className="text-sage">Ordering is paused.</strong> {settings.data.pauseMessage}
-                  </div>
-                ) : (
-                  <CutoffCountdown msUntilCutoff={settings.data.msUntilCutoff} />
-                ))}
-            </div>
-          </div>
+          )}
         </div>
       </section>
 

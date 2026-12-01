@@ -2,6 +2,7 @@ import { cities, deliveryAreas } from '@preppal/db';
 import {
   availableDeliveryDates,
   DEFAULT_SETTINGS,
+  heroSources,
   msUntilCutoff,
   type PublicSettingsDto,
 } from '@preppal/shared';
@@ -9,6 +10,7 @@ import { and, asc, eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AppEnv } from '../../env';
+import { imageUrl } from '../../lib/images';
 import { loadSettings } from '../../lib/settings';
 import { validate } from '../../lib/validate';
 import { getProduct, listCategories, listProducts, resolveCity } from '../../services/catalog';
@@ -34,6 +36,21 @@ export const catalogRoutes = new Hono<AppEnv>()
       ordersPaused: s.ordersPaused,
       pauseMessage: s.pauseMessage || DEFAULT_SETTINGS.pauseMessage,
       cityNames: activeCities.map((x) => x.name),
+      hero: {
+        kicker: s.heroKicker,
+        title: s.heroTitle,
+        text: s.heroText,
+        slides: s.heroSlides
+          .filter((x) => x.isActive)
+          .map((x) => ({
+            id: x.id,
+            ...heroSources(imageUrl(x.image) ?? x.image),
+            alt: x.alt,
+            tag: x.tag,
+            caption: x.caption,
+            focus: x.focus,
+          })),
+      },
     };
     c.header('Cache-Control', 'no-store');
     return c.json(body);

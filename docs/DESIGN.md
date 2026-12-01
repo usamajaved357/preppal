@@ -21,12 +21,12 @@ countdown). Real photography only — no illustrations.
 | `gold` | #8A6A2E | small uppercase kickers |
 
 ## Type
-- Display: **Fraunces** 600/700 (`font-display`, all h1–h3). Tight tracking on big headings.
-- Body/UI: **DM Sans** 400–700 (`font-sans`).
+- Display: **Plus Jakarta Sans (headings)** 600/700 (`font-display`, all h1–h3). Tight tracking on big headings.
+- Body/UI: **Plus Jakarta Sans** 400–700 (`font-sans`).
 - Loaded from Google Fonts in each `index.html`.
 
 ## Components
-- Product card: photo 216 px (hover zoom), badge pill top-left, Fraunces name, one-line description, price +
+- Product card: photo 216 px (hover zoom), badge pill top-left, Plus Jakarta Sans (headings) name, one-line description, price +
   "Add" outline pill (fills green on hover), delivery line with truck icon.
 - Category tile: 132–148 px circular photo + name + one-line sub.
 - Hero: copy left on forest; right half full-bleed slideshow — 8 Unsplash photos (`HERO_SLIDES` in lib/site.ts,
@@ -50,7 +50,7 @@ countdown). Real photography only — no illustrations.
 
 ## Admin panel (v2, 2026-11-24 — modelled on the Selling Squads app/admin console)
 Light, airy "app" look: the sidebar sits on a pale canvas and every page lives in one white inset panel with a
-breadcrumb bar. Headings are DM Sans bold (Fraunces only for the Preppal wordmark). Brand green is the accent.
+breadcrumb bar. Headings are Plus Jakarta Sans bold (Plus Jakarta Sans (headings) only for the Preppal wordmark). Brand green is the accent.
 - **Tokens** (`apps/admin/src/styles.css` only): `canvas` #F3F5F1, `surface` white, `subtle` #F7F8F5, `ink` #14201A
   (text + dark pill buttons), `muted`, `faint`, `line`, `line-strong`; soft/ink tint pairs `sage-soft`, `amber-*`,
   `sky-*`, `plum-*`, `clay-*`, `rose-*`, `terra-*`, `stone-soft`; `--radius-card` 20px; `shadow-card`, `shadow-pop`,

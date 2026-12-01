@@ -4,6 +4,21 @@ Newest entry on top. Every session appends one entry: Done / In progress / Next 
 
 ---
 
+## 2026-12-01 — Session 4: font, Storefront admin page (Claude)
+**Done**
+- Storefront font → Plus Jakarta Sans everywhere (was Fraunces + DM Sans).
+- Admin → Storefront (new "Website" nav group): homepage slides (add with photo guide + size check + desktop/phone crop preview,
+  edit, reorder, show/hide, remove), homepage headline/intro with preview, announcement bar (moved from Settings). ADR-015.
+- Hero slides/text now come from `/settings`; uploads accept `folder`.
+- Local dev: storefront runs on :5175 (5173 was taken by another project).
+- Admin → Reports: sales KPIs with change vs previous period, sales/orders chart (hover, table view), best sellers, sales by
+  area, order outcomes, cash by rider, CSV export. ADR-016. Local DB has demo orders `ord_demo_*` (Oct–Nov 2026) for testing;
+  remove with the scratchpad `demo_orders_remove.sql` or `DELETE … LIKE 'ord_demo_%'`.
+**Next**
+- Deploy to Cloudflare workers.dev (needs owner email for admin_users + Access setup).
+**Blockers**
+- None.
+
 ## 2026-11-24 — Session 3e: category grid, header fix, policy pages
 **Done**: "Shop by category" is now a bento grid of photo cards (`components/CategoryShowcase.tsx`): first category
 (admin order) is a big featured tile, product counts per card, a WhatsApp filler card keeps the grid flush for any

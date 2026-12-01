@@ -1,15 +1,8 @@
 import { DEFAULT_SETTINGS, type Settings } from '@preppal/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { type ReactNode, useEffect, useState } from 'react';
-import {
-  IconCheck,
-  IconClock,
-  IconMegaphone,
-  IconPause,
-  IconPhone,
-  IconSettings,
-  IconX,
-} from '../../components/icons';
+import { Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { IconCheck, IconClock, IconPause, IconPhone, IconSettings, IconX } from '../../components/icons';
 import { SaveBar, useFeedback } from '../../components/overlays';
 import {
   ErrorNote,
@@ -24,11 +17,11 @@ import {
   Select,
   Skeleton,
   Textarea,
-  type Tone,
 } from '../../components/ui';
 import { get, send } from '../../lib/api';
 import { useMe } from '../../lib/me';
 import { formatHour } from '../../lib/site';
+import { Section } from './Section';
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
@@ -68,13 +61,21 @@ export function SettingsPage() {
     if (e && !form.alertEmails.includes(e)) set('alertEmails', [...form.alertEmails, e]);
     setEmailInput('');
   };
-  const defaultBar = `Order by ${formatHour(form.cutoffHour)} for delivery tomorrow by ${form.deliveryByLabel} · Cash on delivery`;
 
   return (
     <>
       <PageHeader
         title="Settings"
-        subtitle="How ordering works on the storefront, what customers see, and where alerts go."
+        subtitle={
+          <>
+            How ordering works, contact details and where alerts go. Homepage photos and the announcement bar
+            are in{' '}
+            <Link to="/storefront" className="font-semibold text-ink underline underline-offset-2">
+              Storefront
+            </Link>
+            .
+          </>
+        }
       />
       {readOnly && (
         <p className="mb-5 rounded-2xl border border-line bg-subtle px-4 py-3 text-sm text-muted">
@@ -125,40 +126,6 @@ export function SettingsPage() {
               />
             </Field>
           )}
-        </Section>
-
-        <Section
-          icon={<IconMegaphone width={18} height={18} />}
-          tone="plum"
-          title="Announcement bar"
-          body="The thin line at the very top of every storefront page. Leave empty to show the cutoff reminder."
-        >
-          <Field
-            label="Message"
-            hint={`${form.announcement.length}/160 · e.g. a deal, a holiday note or a new product`}
-          >
-            <Input
-              value={form.announcement}
-              maxLength={160}
-              placeholder={defaultBar}
-              onChange={(e) => set('announcement', e.target.value)}
-            />
-          </Field>
-          <div>
-            <div className="mb-1.5 text-xs font-bold tracking-[0.1em] text-faint uppercase">Preview</div>
-            <div className="overflow-hidden rounded-2xl border border-line">
-              <div className="bg-forest-deep px-4 py-2 text-center text-[13px] text-[#E4EBDD]">
-                {form.ordersPaused ? (
-                  <strong className="font-semibold text-sage">
-                    {form.pauseMessage || DEFAULT_SETTINGS.pauseMessage}
-                  </strong>
-                ) : (
-                  form.announcement || defaultBar
-                )}
-              </div>
-              <div className="h-8 bg-cream" />
-            </div>
-          </div>
         </Section>
 
         <Section
@@ -306,32 +273,5 @@ export function SettingsPage() {
         onDiscard={() => setForm(s.data)}
       />
     </>
-  );
-}
-
-function Section({
-  icon,
-  tone,
-  title,
-  body,
-  children,
-}: {
-  icon: ReactNode;
-  tone: Tone;
-  title: string;
-  body: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="grid gap-5 rounded-[var(--radius-card)] border border-line bg-surface p-5 shadow-card lg:grid-cols-[260px_minmax(0,1fr)] lg:p-6">
-      <div className="flex items-start gap-3">
-        <IconChip tone={tone}>{icon}</IconChip>
-        <div>
-          <h2 className="text-[15.5px] font-bold text-ink">{title}</h2>
-          <p className="mt-1 text-[13px] text-muted">{body}</p>
-        </div>
-      </div>
-      <div className="flex min-w-0 flex-col gap-4">{children}</div>
-    </section>
   );
 }

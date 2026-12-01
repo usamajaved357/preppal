@@ -1,3 +1,5 @@
+import { DEFAULT_HERO_SLIDES, DEFAULT_HERO_TEXT } from './hero';
+
 /** Business timezone. All cutoff and delivery-date maths happen in this zone. */
 export const BUSINESS_TZ = 'Asia/Karachi';
 
@@ -18,6 +20,9 @@ export const DEFAULT_SETTINGS = {
   /** Temporarily stop new orders (holidays, stock-outs). Checkout shows `pauseMessage`. */
   ordersPaused: false,
   pauseMessage: "We're taking a short break. Ordering opens again soon — message us on WhatsApp.",
+  /** Homepage hero (Admin → Storefront). */
+  ...DEFAULT_HERO_TEXT,
+  heroSlides: DEFAULT_HERO_SLIDES,
 } as const;
 
 export const ROLES = ['owner', 'staff', 'rider'] as const;

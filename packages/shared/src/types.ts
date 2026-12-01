@@ -1,3 +1,4 @@
+import type { PublicHero } from './hero';
 import type { Pkr } from './money';
 import type { OrderStatus } from './order-status';
 
@@ -70,6 +71,8 @@ export interface PublicSettingsDto {
   pauseMessage: string;
   /** Names of active delivery cities, e.g. ["Sahiwal"]. */
   cityNames: string[];
+  /** Homepage hero copy + active slides, in display order. */
+  hero: PublicHero;
 }
 
 export interface OrderCreatedDto {

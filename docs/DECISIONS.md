@@ -76,3 +76,21 @@ Uploaded R2 images are not removed on delete (cheap, and an image may be reused)
 `loadSettings` merges defaults so old rows still parse — see `schemas.test.ts`). `GET /settings` exposes them plus
 `cityNames`; the storefront top bar, hero, trust strip and checkout read them. `createOrder` refuses with
 409 `orders_paused` while paused, so the pause also holds against stale tabs.
+
+## ADR-015 — Homepage hero is owner-editable, stored in settings · 2026-12-01 · Accepted
+**Context:** The owner wants to change the homepage slideshow photos and headline without a deploy.
+**Decision:** `heroSlides[]` (id, image, tag, caption, alt, focus, isActive), `heroKicker`, `heroTitle`, `heroText` are settings keys
+(defaults in `packages/shared/src/hero.ts`, so no migration). Admin → Storefront manages them; photos are resized in the browser to
+WebP ≤2000 px and stored in R2 under `hero/`. `image` may be an R2 key, a static path or an https URL; the public `/settings`
+resolves URLs (Unsplash gets a srcset). The announcement bar moved from Settings to the Storefront page.
+**Consequences:** Removed slides leave their R2 objects behind (small; clean up later if needed). Max 12 slides.
+
+## ADR-016 — Sales reports count delivered orders, by delivery day · 2026-12-01 · Accepted
+**Context:** The owner needs revenue, best sellers, area and rider-cash numbers.
+**Decision:** `GET /api/admin/reports/sales` aggregates in D1 (SQL SUM/COUNT, parallel queries) for an inclusive delivery-date range
+and the equally long previous period. "Sales" = delivered orders' `total_pkr` (delivery fees included); product sales use
+`order_items.line_total_pkr` snapshots. Cancelled / failed are shown as outcomes, never as sales. "New customers" = delivered
+customers whose first non-cancelled order is inside the range. Charts are hand-rolled HTML (no chart library): one series,
+one axis, weekly buckets when days don't fit.
+**Consequences:** No pre-aggregated tables yet; fine for a single shop. Add a daily rollup table if queries get slow.
+
