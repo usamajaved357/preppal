@@ -199,6 +199,24 @@ export const IconSun = icon(
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
   </>,
 );
+export const IconDownload = icon(
+  <>
+    <path d="M12 4v11M7 10l5 5 5-5" />
+    <path d="M5 20h14" />
+  </>,
+);
+export const IconLineChart = icon(
+  <>
+    <path d="M4 19h16" />
+    <path d="M5 15l4-5 4 3 6-7" />
+  </>,
+);
+export const IconTable = icon(
+  <>
+    <rect x="4" y="5" width="16" height="14" rx="2" />
+    <path d="M4 10h16M10 10v9" />
+  </>,
+);
 /** Bar chart (Reports). */
 export const IconChart = icon(
   <>

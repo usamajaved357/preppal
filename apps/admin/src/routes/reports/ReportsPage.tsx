@@ -1,8 +1,8 @@
 import { businessNow, pctChange, type SalesReportDto } from '@preppal/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { IconBox, IconCash, IconOrders, IconTag, IconUsers } from '../../components/icons';
-import { Button, ErrorNote, Input, PageHeader, Segmented, Skeleton, StatStrip } from '../../components/ui';
+import { IconBox, IconCash, IconDownload, IconOrders, IconTag, IconUsers } from '../../components/icons';
+import { Button, ErrorNote, FilterSelect, Input, PageHeader, Skeleton, StatStrip } from '../../components/ui';
 import { get } from '../../lib/api';
 import { formatAmount } from '../../lib/site';
 import { Areas, Outcomes, RiderCash, TopProducts } from './Breakdowns';
@@ -73,51 +73,52 @@ export function ReportsPage() {
     <>
       <PageHeader
         title="Sales reports"
-        subtitle="How the shop is doing, by delivery day. Sales count delivered orders only, including delivery fees."
+        subtitle={
+          <>
+            {rangeLabel(range.from, range.to)} · by delivery day · delivered orders only, incl. delivery fees
+            {report.isFetching && <span className="ml-2 text-faint">Updating…</span>}
+          </>
+        }
         actions={
-          r && (
-            <Button variant="secondary" onClick={() => download(r)}>
-              Export CSV
+          <>
+            <FilterSelect
+              label="Period"
+              tint={false}
+              value={key}
+              onChange={(k) => {
+                if (k === 'custom') setCustom(range);
+                setKey(k);
+              }}
+              options={RANGE_OPTIONS}
+            />
+            {key === 'custom' && (
+              <>
+                <Input
+                  type="date"
+                  pill
+                  aria-label="From"
+                  className="!h-8 !w-[136px] !px-3 !text-[13px]"
+                  value={custom.from}
+                  max={today}
+                  onChange={(e) => e.target.value && setCustom({ ...custom, from: e.target.value })}
+                />
+                <span className="text-[13px] text-muted">to</span>
+                <Input
+                  type="date"
+                  pill
+                  aria-label="To"
+                  className="!h-8 !w-[136px] !px-3 !text-[13px]"
+                  value={custom.to}
+                  onChange={(e) => e.target.value && setCustom({ ...custom, to: e.target.value })}
+                />
+              </>
+            )}
+            <Button variant="secondary" size="sm" disabled={!r} onClick={() => r && download(r)}>
+              <IconDownload width={14} height={14} /> Export CSV
             </Button>
-          )
+          </>
         }
       />
-
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <Segmented
-          value={key}
-          onChange={(k) => {
-            if (k === 'custom') setCustom(range);
-            setKey(k);
-          }}
-          options={RANGE_OPTIONS}
-        />
-        {key === 'custom' ? (
-          <div className="flex items-center gap-2">
-            <Input
-              type="date"
-              pill
-              aria-label="From"
-              className="!h-9 !w-[150px]"
-              value={custom.from}
-              max={today}
-              onChange={(e) => e.target.value && setCustom({ ...custom, from: e.target.value })}
-            />
-            <span className="text-sm text-muted">to</span>
-            <Input
-              type="date"
-              pill
-              aria-label="To"
-              className="!h-9 !w-[150px]"
-              value={custom.to}
-              onChange={(e) => e.target.value && setCustom({ ...custom, to: e.target.value })}
-            />
-          </div>
-        ) : (
-          <span className="text-sm font-medium text-muted">{rangeLabel(range.from, range.to)}</span>
-        )}
-        {report.isFetching && <span className="text-xs text-faint">Updating…</span>}
-      </div>
 
       {!valid && <ErrorNote error={new Error('The start date must be on or before the end date.')} />}
       <ErrorNote error={report.error} />

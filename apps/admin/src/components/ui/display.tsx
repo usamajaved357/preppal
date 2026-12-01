@@ -89,15 +89,19 @@ export function Card({
       className={`rounded-[var(--radius-card)] border border-line bg-surface shadow-card ${className}`}
     >
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 pb-1">
-          <div className="flex min-w-0 items-start gap-3">
-            {icon && <IconChip tone={tone}>{icon}</IconChip>}
-            <div className="min-w-0">
-              {title && <h2 className="text-[15.5px] leading-snug font-bold text-ink">{title}</h2>}
-              {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
+        <header className="flex flex-wrap items-start gap-x-3 gap-y-2 px-5 pt-4 pb-1 sm:flex-nowrap">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
+            {icon && (
+              <IconChip tone={tone} size="sm">
+                {icon}
+              </IconChip>
+            )}
+            <div className="min-w-0 pt-px">
+              {title && <h2 className="text-[15px] leading-snug font-bold text-ink">{title}</h2>}
+              {description && <p className="mt-0.5 text-[12.5px] leading-snug text-muted">{description}</p>}
             </div>
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">{actions}</div>}
         </header>
       )}
       <div className={bodyClassName}>{children}</div>
@@ -115,12 +119,14 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4" data-print-hide>
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3" data-print-hide>
       <div className="min-w-0">
-        <h1 className="text-[26px] leading-tight font-bold text-ink md:text-[28px]">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{subtitle}</p>}
+        <h1 className="text-[22px] leading-tight font-bold tracking-[-0.01em] text-ink md:text-[24px]">
+          {title}
+        </h1>
+        {subtitle && <p className="mt-1 max-w-2xl text-[13px] text-muted">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">{actions}</div>}
     </div>
   );
 }
@@ -152,19 +158,21 @@ export function StatStrip({ stats, className = '' }: { stats: Stat[]; className?
       {stats.map((s, i) => {
         const body = (
           <>
-            <IconChip tone={s.tone ?? 'gray'}>{s.icon}</IconChip>
+            <IconChip tone={s.tone ?? 'gray'} size="sm">
+              {s.icon}
+            </IconChip>
             <div className="min-w-0">
-              <div className="text-[13px] font-medium text-muted">{s.label}</div>
+              <div className="text-[12.5px] font-medium text-muted">{s.label}</div>
               <div
-                className={`mt-0.5 text-[22px] leading-tight font-bold tabular-nums ${s.highlight ? 'text-amber-ink' : 'text-ink'}`}
+                className={`mt-0.5 text-[19px] leading-tight font-bold tabular-nums ${s.highlight ? 'text-amber-ink' : 'text-ink'}`}
               >
                 {s.value}
               </div>
-              {s.sub && <div className="mt-1 text-xs text-muted">{s.sub}</div>}
+              {s.sub && <div className="mt-0.5 text-[11.5px] text-muted">{s.sub}</div>}
             </div>
           </>
         );
-        const cls = `flex items-start gap-3 p-4 text-left md:p-5 ${i % 2 === 1 ? 'border-l border-line' : ''} ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l' : ''}`;
+        const cls = `flex items-start gap-3 p-3.5 text-left md:p-4 ${i % 2 === 1 ? 'border-l border-line' : ''} ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l' : ''}`;
         return s.onClick ? (
           <button
             key={s.label}

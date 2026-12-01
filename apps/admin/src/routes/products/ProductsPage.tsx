@@ -21,12 +21,12 @@ import {
   Card,
   EmptyState,
   ErrorNote,
+  FilterSelect,
   PageHeader,
   SearchInput,
-  Segmented,
-  Select,
   Skeleton,
   StatStrip,
+  Toolbar,
 } from '../../components/ui';
 import { type AdminCategory, type AdminProduct, get } from '../../lib/api';
 import { useProductActions } from './actions';
@@ -125,8 +125,9 @@ export function ProductsPage() {
       />
 
       <Card bodyClassName="p-0">
-        <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center">
-          <Segmented<StatusFilter>
+        <Toolbar className="border-b border-line px-4 py-3">
+          <FilterSelect<StatusFilter>
+            label="Show"
             value={status}
             onChange={setStatus}
             options={[
@@ -137,29 +138,23 @@ export function ProductsPage() {
               { value: 'unpriced', label: 'Needs price', count: unpriced },
             ]}
           />
-          <div className="flex flex-1 flex-col gap-2 sm:flex-row lg:justify-end">
-            <div className="sm:w-48">
-              <Select
-                aria-label="Filter by category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                <option value="">All categories</option>
-                {cats.data?.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <SearchInput
-              placeholder="Search products"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="sm:w-64"
-            />
-          </div>
-        </div>
+          <FilterSelect
+            label="Category"
+            value={category}
+            onChange={setCategory}
+            options={[
+              { value: '', label: 'All' },
+              ...(cats.data ?? []).map((c) => ({ value: c.id, label: c.name })),
+            ]}
+          />
+          <SearchInput
+            compact
+            placeholder="Search products"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 md:ml-auto md:max-w-72"
+          />
+        </Toolbar>
 
         {products.isLoading ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4 p-4">

@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { IconAlert, IconCheck, IconImage, IconRefresh } from '../../components/icons';
 import { Modal } from '../../components/overlays';
-import { Button, ErrorNote, Field, Input, Segmented, Step } from '../../components/ui';
+import { Button, ErrorNote, Field, FilterSelect, Input, Step } from '../../components/ui';
 import { send } from '../../lib/api';
 import { toWebp } from '../../lib/image';
 import { checkPhoto, FOCUS_OPTIONS, HERO_PHOTO, PHOTO_TIPS, type SizeCheck, slideSrc } from './hero';
@@ -113,11 +113,15 @@ export function SlideModal({
                 <SlidePreview src={src} focus={focus} tag={tag} caption={caption} variant="phone" />
               </div>
               {picked && <SizeNote check={picked.check} />}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <Field label="Keep in view when cropped" group>
-                  <Segmented value={focus} onChange={setFocus} options={FOCUS_OPTIONS} />
-                </Field>
-                <label className="inline-flex h-9 cursor-pointer items-center gap-2 self-end rounded-full border border-line-strong px-3.5 text-[13px] font-semibold text-ink transition hover:border-faint">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <FilterSelect
+                  label="Keep in view"
+                  tint={false}
+                  value={focus}
+                  onChange={setFocus}
+                  options={FOCUS_OPTIONS}
+                />
+                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-line-strong px-3 text-[13px] font-semibold text-ink transition hover:border-faint">
                   <IconRefresh width={15} height={15} /> Replace photo
                   <input
                     type="file"

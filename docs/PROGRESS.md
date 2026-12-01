@@ -14,6 +14,8 @@ Newest entry on top. Every session appends one entry: Done / In progress / Next 
 - Admin → Reports: sales KPIs with change vs previous period, sales/orders chart (hover, table view), best sellers, sales by
   area, order outcomes, cash by rider, CSV export. ADR-016. Local DB has demo orders `ord_demo_*` (Oct–Nov 2026) for testing;
   remove with the scratchpad `demo_orders_remove.sql` or `DELETE … LIKE 'ord_demo_%'`.
+- Admin density pass: pill-tab filters → compact dropdowns (`FilterSelect`), one-line toolbars on Orders/Products/Inventory/
+  Reports, smaller titles/stats/buttons; Reports chart is now a line chart. See DESIGN.md "Admin density & toolbars".
 **Next**
 - Deploy to Cloudflare workers.dev (needs owner email for admin_users + Access setup).
 **Blockers**

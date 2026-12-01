@@ -8,15 +8,15 @@ import {
   Card,
   EmptyState,
   ErrorNote,
+  FilterSelect,
   Input,
   PageHeader,
   PrefixInput,
   SearchInput,
-  Segmented,
-  Select,
   Skeleton,
   StatStrip,
   Toggle,
+  Toolbar,
 } from '../components/ui';
 import { type AdminProduct, get, send } from '../lib/api';
 
@@ -134,22 +134,16 @@ export function InventoryPage() {
         subtitle="Switch sizes on or off, track stock, and cap how many can be ordered per delivery day."
         actions={
           multiCity && (
-            <div className="w-48">
-              <Select
-                aria-label="City"
-                value={cityId}
-                onChange={(e) => {
-                  setEdits({});
-                  setCityId(e.target.value);
-                }}
-              >
-                {cities.data?.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
+            <FilterSelect
+              label="City"
+              tint={false}
+              value={cityId}
+              onChange={(v) => {
+                setEdits({});
+                setCityId(v);
+              }}
+              options={(cities.data ?? []).map((c) => ({ value: c.id, label: c.name }))}
+            />
           )
         }
       />
@@ -199,8 +193,9 @@ export function InventoryPage() {
         bodyClassName="pt-4"
         className="overflow-hidden"
       >
-        <div className="flex flex-col gap-3 px-5 pb-4 md:flex-row md:items-center">
-          <Segmented<Filter>
+        <Toolbar className="px-5 pb-4">
+          <FilterSelect<Filter>
+            label="Show"
             value={filter}
             onChange={setFilter}
             options={[
@@ -211,12 +206,13 @@ export function InventoryPage() {
             ]}
           />
           <SearchInput
+            compact
             placeholder="Search products"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="md:ml-auto md:w-64"
+            className="flex-1 md:ml-auto md:max-w-72"
           />
-        </div>
+        </Toolbar>
         <div className="hidden grid-cols-[minmax(0,1.4fr)_90px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-4 border-y border-line bg-subtle px-5 py-2.5 text-[11px] font-bold tracking-[0.08em] text-faint uppercase lg:grid">
           <span>Size</span>
           <span>On sale</span>

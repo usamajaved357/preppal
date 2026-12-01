@@ -13,7 +13,6 @@ import {
   OptionCard,
   PageHeader,
   PrefixInput,
-  Segmented,
   Select,
   Skeleton,
   Textarea,
@@ -170,15 +169,16 @@ export function SettingsPage() {
               />
             </Field>
           </div>
-          <Field label="Delivery days customers can choose" group>
-            <Segmented
-              value={String(form.maxDaysAhead)}
-              onChange={(v) => set('maxDaysAhead', Number(v))}
-              options={[1, 2, 3, 4, 5, 6, 7].map((n) => ({ value: String(n), label: n }))}
-              className="self-start"
-            />
-          </Field>
-          <div className="sm:max-w-60">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Delivery days customers can choose" hint="Counted from the earliest delivery day">
+              <Select value={form.maxDaysAhead} onChange={(e) => set('maxDaysAhead', Number(e.target.value))}>
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <option key={n} value={n}>
+                    {n} day{n === 1 ? '' : 's'}
+                  </option>
+                ))}
+              </Select>
+            </Field>
             <Field label="Minimum order" hint="Use 0 for no minimum">
               <PrefixInput
                 prefix="Rs"

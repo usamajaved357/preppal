@@ -75,3 +75,14 @@ breadcrumb bar. Headings are Plus Jakarta Sans bold (Plus Jakarta Sans (headings
 - Order board is a table at container width ≥ 48rem (Customer · Items · Status + rider · Total + COD/Paid · next step)
   and a stacked card below that (container queries, so it adapts to the panel, not the window).
 - Printing: `data-print-hide` hides chrome; `printSection('prep')` prints only the prep list.
+
+## Admin density & toolbars (2026-12-01)
+- **Filters are dropdowns, not pill tabs.** `FilterSelect` (32px capsule: "Label  Value  count ▾") wraps a transparent native
+  `<select>`, so phones get the system list sheet. Tinted sage when not on its first option (`tint={false}` for pickers like
+  period/day). `Segmented` is no longer used on pages.
+- **One line of controls.** Page controls go in `PageHeader` actions; card controls in `Card` actions or a `Toolbar`
+  (`flex-wrap md:flex-nowrap`). Search in toolbars = `SearchInput compact` (min 176px, wraps to its own line on phones).
+- Sizes: page title 22/24px, stat value 19px with small icon chip, card title 15px, default button 36px, toolbar controls 32px.
+- Charts: Reports uses a single-series line + soft area (monotone curve, 2px non-scaling stroke), crosshair tooltip, best-point
+  label, chart/table `IconToggle`.
+

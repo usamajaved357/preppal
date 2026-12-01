@@ -10,7 +10,16 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { IconCash, IconCheck, IconClock, IconOrders, IconPause, IconPrinter } from '../../components/icons';
-import { Button, Card, ErrorNote, Input, SearchInput, Segmented, StatStrip } from '../../components/ui';
+import {
+  Button,
+  Card,
+  ErrorNote,
+  FilterSelect,
+  Input,
+  SearchInput,
+  StatStrip,
+  Toolbar,
+} from '../../components/ui';
 import { type AdminOrder, get } from '../../lib/api';
 import { useMe } from '../../lib/me';
 import { formatAmount } from '../../lib/site';
@@ -76,6 +85,11 @@ export function OrdersPage() {
     }));
   }, [settings.data, today]);
 
+  // A date picked from the calendar joins the dropdown so it always shows what's selected.
+  const dayOptions = dayChips.some((d) => d.value === date)
+    ? dayChips
+    : [...dayChips, ...(date ? [{ value: date, label: formatDeliveryDate(date) }] : [])];
+
   const openOrder = all.find((o) => o.id === openId) ?? null;
   const firstName = me.data?.name.split(' ')[0] ?? '';
 
@@ -97,7 +111,7 @@ export function OrdersPage() {
                 timeZone: 'Asia/Karachi',
               })}
             </div>
-            <h1 className="mt-1 text-[28px] leading-tight font-bold text-ink">
+            <h1 className="mt-1 text-[22px] leading-tight font-bold tracking-[-0.01em] text-ink md:text-[24px]">
               {greeting()}
               {firstName && `, ${firstName}`}
             </h1>
@@ -124,22 +138,27 @@ export function OrdersPage() {
               )}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Segmented value={date} onChange={setDate} options={dayChips} />
-            <div className="w-[150px]">
-              <Input
-                type="date"
-                aria-label="Pick another delivery day"
-                value={date}
-                onChange={(e) => e.target.value && setDate(e.target.value)}
-                pill
-                className="text-sm"
-              />
-            </div>
-            <Button variant="secondary" onClick={() => printSection('orders')}>
-              <IconPrinter width={16} height={16} /> Print
+          <Toolbar>
+            <FilterSelect
+              label="Delivery"
+              value={date}
+              onChange={setDate}
+              options={dayOptions}
+              tint={false}
+            />
+            <Input
+              type="date"
+              aria-label="Pick another delivery day"
+              title="Pick another delivery day"
+              value={date}
+              onChange={(e) => e.target.value && setDate(e.target.value)}
+              pill
+              className="!h-8 !w-[136px] !px-3 !text-[13px]"
+            />
+            <Button variant="secondary" size="sm" onClick={() => printSection('orders')}>
+              <IconPrinter width={14} height={14} /> Print
             </Button>
-          </div>
+          </Toolbar>
         </div>
       </section>
 
@@ -191,8 +210,9 @@ export function OrdersPage() {
             bodyClassName="pt-4"
             className="min-w-0 overflow-hidden"
           >
-            <div className="flex flex-col gap-3 px-5 pb-4 2xl:flex-row 2xl:items-center" data-print-hide>
-              <Segmented<Filter>
+            <Toolbar className="px-5 pb-4" data-print-hide>
+              <FilterSelect<Filter>
+                label="Status"
                 value={filter}
                 onChange={setFilter}
                 options={[
@@ -206,12 +226,13 @@ export function OrdersPage() {
                 ]}
               />
               <SearchInput
+                compact
                 placeholder="Search name, phone or order #"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="2xl:ml-auto 2xl:w-64"
+                className="flex-1 md:ml-auto md:max-w-72"
               />
-            </div>
+            </Toolbar>
             <OrderList
               orders={list}
               loading={orders.isLoading || !date}
