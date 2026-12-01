@@ -16,8 +16,15 @@ Newest entry on top. Every session appends one entry: Done / In progress / Next 
   remove with the scratchpad `demo_orders_remove.sql` or `DELETE … LIKE 'ord_demo_%'`.
 - Admin density pass: pill-tab filters → compact dropdowns (`FilterSelect`), one-line toolbars on Orders/Products/Inventory/
   Reports, smaller titles/stats/buttons; Reports chart is now a line chart. See DESIGN.md "Admin density & toolbars".
+- **Deployed (2026-12-01)** to Cloudflare account xcoderpc@gmail.com: D1 `preppal-db` (APAC, id ff72f5b0-…), R2 `preppal-images`,
+  migrations + seed (without placeholder admin). Site https://preppal-web.xcoderpc.workers.dev · admin
+  https://preppal-admin.xcoderpc.workers.dev (built with VITE_STOREFRONT_URL). API private (service bindings).
+- Access: Zero Trust Free org, team `preppal.cloudflareaccess.com`; reusable policy "Preppal admin - verified email"
+  (Include Everyone → any verified email passes Access; the real gate is `admin_users`, managed in Admin → Team).
+  Login methods: One-time PIN + Cloudflare. Worker Access on preppal-admin (all traffic, 24h session). API redeployed with
+  ACCESS_TEAM_DOMAIN/ACCESS_AUD/PUBLIC_SITE_URL. Live owner: xcoderpc@gmail.com. Admin has Sign out (/cdn-cgi/access/logout).
 **Next**
-- Deploy to Cloudflare workers.dev (needs owner email for admin_users + Access setup).
+- Owner to sign in once to confirm; optional Google login (needs Google OAuth client — owner pastes secret).
 **Blockers**
 - None.
 

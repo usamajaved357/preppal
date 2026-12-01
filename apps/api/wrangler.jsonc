@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "preppal-db",
       // Replace after `wrangler d1 create preppal-db` (see docs/DEPLOY.md).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ff72f5b0-3aac-46ca-bb7f-b9b7b9b7238f",
       "migrations_dir": "../../packages/db/migrations"
     }
   ],
@@ -21,10 +21,10 @@
   "vars": {
     "ENVIRONMENT": "production",
     // Cloudflare Access (Zero Trust) for the admin app — see docs/DEPLOY.md
-    "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
-    "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUD",
+    "ACCESS_TEAM_DOMAIN": "https://preppal.cloudflareaccess.com",
+    "ACCESS_AUD": "642810871478eb4ee5dbe750a3d86446ef19c97c8442ebdc183e3bf593300474",
     "ALERT_FROM_EMAIL": "Preppal Orders <orders@REPLACE-DOMAIN>",
-    "PUBLIC_SITE_URL": "https://REPLACE-DOMAIN"
+    "PUBLIC_SITE_URL": "https://preppal-web.xcoderpc.workers.dev"
   }
   // Secrets (wrangler secret put …): RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 }

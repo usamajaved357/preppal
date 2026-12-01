@@ -10,6 +10,9 @@ import { IconArrowUpRight, IconChevronRight, IconMenu, IconSearch, IconX } from 
 import { NAV, type NavItem } from './nav';
 import { Avatar } from './ui';
 
+/** Ends the Cloudflare Access session (it then shows the login page again). */
+const SIGN_OUT_URL = '/cdn-cgi/access/logout';
+
 export function Shell() {
   const me = useMe();
   const [open, setOpen] = useState(false);
@@ -78,10 +81,18 @@ export function Shell() {
         {me.data && (
           <div className="flex items-center gap-3 rounded-2xl px-2 py-2">
             <Avatar name={me.data.name} className="h-9 w-9 rounded-full" />
-            <div className="min-w-0 leading-tight">
+            <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate text-sm font-bold text-ink">{me.data.name}</div>
-              <div className="truncate text-xs text-muted capitalize">{me.data.role}</div>
+              <div className="truncate text-xs text-muted" title={me.data.email}>
+                <span className="capitalize">{me.data.role}</span> · {me.data.email}
+              </div>
             </div>
+            <a
+              href={SIGN_OUT_URL}
+              className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-muted transition hover:bg-subtle hover:text-ink"
+            >
+              Sign out
+            </a>
           </div>
         )}
       </nav>
@@ -238,6 +249,12 @@ function NoAccess({ message }: { message: string }) {
           Ask the owner to add your email under <strong className="text-ink">Team & riders</strong>, then
           refresh this page.
         </p>
+        <a
+          href={SIGN_OUT_URL}
+          className="mt-4 inline-flex h-9 items-center rounded-full border border-line-strong px-4 text-[13.5px] font-semibold text-ink transition hover:bg-subtle"
+        >
+          Sign in with a different email
+        </a>
       </div>
     </div>
   );
