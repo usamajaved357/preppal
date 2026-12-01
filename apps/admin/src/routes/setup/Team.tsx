@@ -165,7 +165,7 @@ export function TeamPage() {
                       onClick={() => setAdminDraft(a)}
                       className="min-w-0 flex-1 text-left"
                     >
-                      <div className="flex items-center gap-2 truncate font-bold text-ink">
+                      <div className="flex items-center gap-2 truncate text-[14px] font-bold text-ink">
                         {a.name}
                         {self && <span className="text-xs font-medium text-faint">you</span>}
                       </div>
@@ -239,7 +239,7 @@ export function TeamPage() {
                     onClick={() => setRiderDraft(toRiderDraft(r))}
                     className="min-w-0 flex-1 text-left"
                   >
-                    <div className="truncate font-bold text-ink">{r.name}</div>
+                    <div className="truncate text-[14px] font-bold text-ink">{r.name}</div>
                     <div className="flex items-center gap-1 text-xs text-muted">
                       <IconPhone width={12} height={12} /> {formatPhone(r.phone)} · {r.orderCount ?? 0} order
                       {r.orderCount === 1 ? '' : 's'}
@@ -383,9 +383,9 @@ export function TeamPage() {
 function Row({ name, muted, children }: { name: string; muted: boolean; children: ReactNode }) {
   return (
     <li
-      className={`flex items-center gap-3 px-5 py-3 transition hover:bg-subtle ${muted ? 'opacity-65' : ''}`}
+      className={`flex items-center gap-3 px-5 py-2.5 transition hover:bg-subtle ${muted ? 'opacity-65' : ''}`}
     >
-      <Avatar name={name} />
+      <Avatar name={name} className="!h-8 !w-8 !rounded-lg !text-[11px]" />
       {children}
     </li>
   );

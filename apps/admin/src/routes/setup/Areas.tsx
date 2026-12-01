@@ -157,9 +157,9 @@ export function AreasPage() {
               {list.map((a) => (
                 <li
                   key={a.id}
-                  className={`flex items-center gap-3 px-5 py-3 transition hover:bg-subtle ${a.isActive ? '' : 'opacity-70'}`}
+                  className={`flex items-center gap-3 px-5 py-2.5 transition hover:bg-subtle ${a.isActive ? '' : 'opacity-70'}`}
                 >
-                  <IconChip tone={a.isActive ? 'plum' : 'gray'}>
+                  <IconChip tone={a.isActive ? 'plum' : 'gray'} size="sm">
                     <IconPin width={17} height={17} />
                   </IconChip>
                   <button
@@ -167,7 +167,7 @@ export function AreasPage() {
                     onClick={() => setEditing(toDraft(a))}
                     className="min-w-0 flex-1 text-left"
                   >
-                    <div className="truncate font-bold text-ink">{a.name}</div>
+                    <div className="truncate text-[14px] font-bold text-ink">{a.name}</div>
                     <div className="text-xs text-muted">
                       {multiCity && `${cityName(a.cityId)} · `}
                       {a.orderCount} order{a.orderCount === 1 ? '' : 's'} ·{' '}

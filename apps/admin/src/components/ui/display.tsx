@@ -86,7 +86,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`rounded-[var(--radius-card)] border border-line bg-surface shadow-card ${className}`}
+      className={`min-w-0 rounded-[var(--radius-card)] border border-line bg-surface shadow-card ${className}`}
     >
       {(title || actions) && (
         <header className="flex flex-wrap items-start gap-x-3 gap-y-2 px-5 pt-4 pb-1 sm:flex-nowrap">
@@ -101,7 +101,9 @@ export function Card({
               {description && <p className="mt-0.5 text-[12.5px] leading-snug text-muted">{description}</p>}
             </div>
           </div>
-          {actions && <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">{actions}</div>}
+          {actions && (
+            <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">{actions}</div>
+          )}
         </header>
       )}
       <div className={bodyClassName}>{children}</div>

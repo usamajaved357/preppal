@@ -60,7 +60,7 @@ export function IconButton({
 // ───────────── Form controls ─────────────
 /** Shared look for every text control. Shape (radius) and horizontal padding are added per control so they never clash. */
 export const fieldBase =
-  'w-full border border-line-strong bg-surface text-[14.5px] text-ink outline-none transition placeholder:text-faint hover:border-faint focus:border-ink/60 focus:ring-4 focus:ring-ink/8 disabled:bg-subtle disabled:text-muted';
+  'w-full border border-line-strong bg-surface text-[14px] text-ink outline-none transition placeholder:text-faint hover:border-faint focus:border-ink/60 focus:ring-4 focus:ring-ink/8 disabled:bg-subtle disabled:text-muted';
 
 /** Boxed text input (forms). */
 export const inputCls = `${fieldBase} h-9 rounded-xl px-3`;
@@ -362,7 +362,7 @@ export function OptionCard({
       type="button"
       aria-pressed={selected}
       onClick={onSelect}
-      className={`relative flex items-start gap-3 rounded-2xl border p-3.5 text-left transition ${
+      className={`relative flex items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
         selected
           ? 'border-forest bg-sage-soft/50 ring-3 ring-forest/12'
           : 'border-line-strong bg-surface hover:border-faint'
@@ -370,11 +370,11 @@ export function OptionCard({
     >
       {icon}
       <span className="min-w-0 pr-5">
-        <span className="block text-sm font-bold text-ink">{title}</span>
+        <span className="block text-[13.5px] font-bold text-ink">{title}</span>
         {body && <span className="mt-0.5 block text-xs text-muted">{body}</span>}
       </span>
       {selected && (
-        <span className="absolute top-3 right-3 grid h-5 w-5 place-items-center rounded-full bg-forest text-white">
+        <span className="absolute top-2.5 right-2.5 grid h-5 w-5 place-items-center rounded-full bg-forest text-white">
           <IconCheck width={12} height={12} strokeWidth={3} />
         </span>
       )}

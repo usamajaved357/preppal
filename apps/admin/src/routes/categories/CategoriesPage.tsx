@@ -161,14 +161,14 @@ export function CategoriesPage() {
             {list.map((c, i) => (
               <li
                 key={c.id}
-                className={`flex items-center gap-3 px-5 py-3 transition hover:bg-subtle ${c.isActive ? '' : 'opacity-70'}`}
+                className={`flex items-center gap-3 px-5 py-2.5 transition hover:bg-subtle ${c.isActive ? '' : 'opacity-70'}`}
               >
                 <div className="flex flex-col">
                   <IconButton
                     label="Move up"
                     disabled={i === 0 || move.isPending}
                     onClick={() => list[i - 1] && move.mutate({ a: c, b: list[i - 1] as AdminCategory })}
-                    className="h-6 w-6"
+                    className="!h-6 !w-6"
                   >
                     <IconChevronRight width={14} height={14} className="-rotate-90" />
                   </IconButton>
@@ -176,7 +176,7 @@ export function CategoriesPage() {
                     label="Move down"
                     disabled={i === list.length - 1 || move.isPending}
                     onClick={() => list[i + 1] && move.mutate({ a: c, b: list[i + 1] as AdminCategory })}
-                    className="h-6 w-6"
+                    className="!h-6 !w-6"
                   >
                     <IconChevronRight width={14} height={14} className="rotate-90" />
                   </IconButton>
@@ -184,9 +184,9 @@ export function CategoriesPage() {
                 <button
                   type="button"
                   onClick={() => setEditing(c)}
-                  className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
+                  className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span className="block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-sand ring-1 ring-line">
+                  <span className="block h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-sand ring-1 ring-line">
                     {c.imageUrl ? (
                       <img src={c.imageUrl} alt="" className="h-full w-full object-cover" />
                     ) : (
@@ -196,8 +196,8 @@ export function CategoriesPage() {
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-bold text-ink">{c.name}</span>
-                    <span className="block truncate text-[13px] text-muted">
+                    <span className="block truncate text-[14px] font-bold text-ink">{c.name}</span>
+                    <span className="block truncate text-[12.5px] text-muted">
                       {c.description || 'No description'}
                     </span>
                   </span>

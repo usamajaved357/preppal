@@ -55,7 +55,7 @@ export function Shell() {
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="mx-1 mt-3 mb-4 flex h-10 items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 text-left text-sm text-faint shadow-card transition hover:border-line-strong md:mt-0"
+          className="mx-1 mt-3 mb-4 flex h-9 items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 text-left text-sm text-faint shadow-card transition hover:border-line-strong md:mt-0"
         >
           <IconSearch width={16} height={16} />
           <span className="flex-1">Jump to…</span>

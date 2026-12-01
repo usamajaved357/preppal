@@ -233,9 +233,9 @@ export function InventoryPage() {
         ) : (
           groups.map(([product, variants]) => (
             <section key={product} className="border-b border-line last:border-b-0">
-              <div className="flex items-center gap-3 px-5 pt-3.5 pb-1">
+              <div className="flex items-center gap-3 px-5 pt-3 pb-0.5">
                 <Thumb src={imageFor.get(variants[0]?.variantId ?? '') ?? null} />
-                <h3 className="text-[15px] font-bold text-ink">{product}</h3>
+                <h3 className="text-[14px] font-bold text-ink">{product}</h3>
               </div>
               {variants.map((r) => {
                 const d = draftOf(r);
@@ -243,7 +243,7 @@ export function InventoryPage() {
                 return (
                   <div
                     key={r.variantId}
-                    className={`grid grid-cols-2 items-center gap-x-4 gap-y-2 px-5 py-3 transition lg:grid-cols-[minmax(0,1.4fr)_90px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] ${dirty ? 'bg-sage-soft/50' : ''} ${d.isAvailable ? '' : 'text-muted'}`}
+                    className={`grid grid-cols-2 items-center gap-x-4 gap-y-2 px-5 py-2 transition lg:grid-cols-[minmax(0,1.4fr)_90px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] ${dirty ? 'bg-sage-soft/50' : ''} ${d.isAvailable ? '' : 'text-muted'}`}
                   >
                     <div className="flex flex-wrap items-center gap-2 lg:pl-11">
                       <span className="text-sm font-semibold">{r.variantLabel}</span>
@@ -267,7 +267,7 @@ export function InventoryPage() {
                         placeholder="Made to order"
                         value={d.stockQty}
                         onChange={(e) => setDraft(r, { stockQty: digits(e.target.value) })}
-                        className="h-9 text-sm"
+                        className="!h-8 !text-[13px]"
                       />
                     </MobileLabel>
                     <MobileLabel label="Daily limit">
@@ -277,7 +277,7 @@ export function InventoryPage() {
                         placeholder="No limit"
                         value={d.dailyLimit}
                         onChange={(e) => setDraft(r, { dailyLimit: digits(e.target.value) })}
-                        className="h-9 text-sm"
+                        className="!h-8 !text-[13px]"
                       />
                     </MobileLabel>
                     <MobileLabel label="City price" className="col-span-2 lg:col-span-1">
@@ -288,7 +288,7 @@ export function InventoryPage() {
                         placeholder={r.pricePkr > 0 ? String(r.pricePkr) : 'Base'}
                         value={d.priceOverridePkr}
                         onChange={(e) => setDraft(r, { priceOverridePkr: digits(e.target.value) })}
-                        className="[&_input]:h-9 [&_input]:text-sm"
+                        className="[&_input]:!h-8 [&_input]:!text-[13px]"
                       />
                     </MobileLabel>
                   </div>

@@ -57,13 +57,13 @@ export function HeroSlidesCard({
       }
     >
       <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-2xl bg-forest px-4 py-3 text-[13px] text-white">
-          <strong className="text-sage">Photo size</strong>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-line bg-subtle px-3.5 py-2 text-[12.5px] text-muted">
+          <strong className="font-semibold text-ink">Photo size</strong>
           <span>
             {HERO_PHOTO.width} × {HERO_PHOTO.height} px, landscape (3:2)
           </span>
-          <span className="text-white/70">Min {HERO_PHOTO.minWidth} px wide</span>
-          <span className="text-white/70">Dish in the centre · no text on photo</span>
+          <span>Min {HERO_PHOTO.minWidth} px wide</span>
+          <span>Dish in the centre · no text on photo</span>
         </div>
 
         {visible === 0 && (
@@ -77,11 +77,11 @@ export function HeroSlidesCard({
         {slides.length === 0 ? (
           <PhotoGuide />
         ) : (
-          <ol className="flex flex-col gap-2.5">
+          <ol className="flex flex-col gap-2">
             {slides.map((s, i) => (
               <li
                 key={s.id}
-                className={`flex flex-wrap items-center gap-3 rounded-2xl border border-line p-2.5 pr-3 transition sm:flex-nowrap ${
+                className={`flex flex-wrap items-center gap-3 rounded-xl border border-line p-2 pr-2.5 transition sm:flex-nowrap ${
                   s.isActive ? 'bg-surface' : 'bg-subtle'
                 }`}
               >
@@ -91,11 +91,11 @@ export function HeroSlidesCard({
                 <button
                   type="button"
                   onClick={() => !readOnly && setEditing(s)}
-                  className="relative aspect-[3/2] w-32 shrink-0 overflow-hidden rounded-xl bg-sand ring-1 ring-line sm:w-36"
+                  className="relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-lg bg-sand ring-1 ring-line"
                   aria-label={`Edit slide ${i + 1}`}
                 >
                   <img
-                    src={slideSrc(s.image)}
+                    src={slideSrc(s.image, 240)}
                     alt=""
                     loading="lazy"
                     className={`h-full w-full object-cover transition ${s.isActive ? '' : 'opacity-45 grayscale'}`}
@@ -109,7 +109,7 @@ export function HeroSlidesCard({
                       <Badge tone="sky">Focus: {FOCUS_OPTIONS.find((f) => f.value === s.focus)?.label}</Badge>
                     )}
                   </div>
-                  <div className="mt-1 truncate text-[14.5px] font-bold text-ink">
+                  <div className="mt-0.5 truncate text-[14px] font-bold text-ink">
                     {s.caption || <span className="font-medium text-faint">No caption</span>}
                   </div>
                   <div className="truncate text-xs text-muted">{s.alt || 'No photo description'}</div>

@@ -59,10 +59,10 @@ export function checkPhoto(width: number, height: number): SizeCheck {
   return { level: 'good', message: `${width} × ${height} px — great size.` };
 }
 
-/** Preview URL for a stored slide image (static path, R2 key or https URL). */
-export function slideSrc(image: string): string {
+/** Preview URL for a stored slide image (static path, R2 key or https URL). `width` sizes Unsplash images. */
+export function slideSrc(image: string, width = 1000): string {
   if (image.startsWith('https://images.unsplash.com/'))
-    return `${image.split('?')[0]}?auto=format&fit=crop&q=70&w=1000`;
+    return `${image.split('?')[0]}?auto=format&fit=crop&q=70&w=${width}`;
   if (image.startsWith('/') || image.startsWith('http')) return image;
   return `/api/img/${image}`;
 }
