@@ -82,7 +82,8 @@ breadcrumb bar. Headings are Plus Jakarta Sans bold (Plus Jakarta Sans (headings
   period/day). `Segmented` is no longer used on pages.
 - **One line of controls.** Page controls go in `PageHeader` actions; card controls in `Card` actions or a `Toolbar`
   (`flex-wrap md:flex-nowrap`). Search in toolbars = `SearchInput compact` (min 176px, wraps to its own line on phones).
-- Sizes: page title 22/24px, stat value 19px with small icon chip, card title 15px, default button 36px, toolbar controls 32px.
+- Sizes: page title 22/24px, stat value 19px with small icon chip, card title 15px; buttons, inputs and selects 36px;
+  toolbar controls 32px; list rows py-2.5 with 32px icon/avatar; Card headers keep actions beside the title (`min-w-0` cards).
 - Charts: Reports uses a single-series line + soft area (monotone curve, 2px non-scaling stroke), crosshair tooltip, best-point
   label, chart/table `IconToggle`.
 
